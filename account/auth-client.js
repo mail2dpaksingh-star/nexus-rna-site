@@ -21,8 +21,11 @@ function rejectError(result){if(result.error)throw Error(result.error.message||'
 async function currentUser(){const db=getClient();const out=await db.auth.getUser();return rejectError(out)?.user||null;}
 async function sendEmailLink(email,createAccount){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email||'').trim()))throw Error('Enter a valid email address.');
-  const db=getClient();const to=new URL('workspace.html',root.location.href);
-  return rejectError(await db.auth.signInWithOtp({email:String(email).trim(),options:{emailRedirectTo:to.href,shouldCreateUser:!!createAccount}}));
+  const db=getClient();
+  // Always request the public HTTPS callback, never a localhost or preview origin.
+  // This exact URL must also be allowed in Supabase Auth -> URL Configuration.
+  const redirectTo='https://nexus-rna-site.pages.dev/account/workspace.html';
+  return rejectError(await db.auth.signInWithOtp({email:String(email).trim(),options:{emailRedirectTo:redirectTo,shouldCreateUser:!!createAccount}}));
 }
 async function signOut(){const db=getClient();return rejectError(await db.auth.signOut());}
 function cleanProjectId(v){const id=String(v||'').trim().toUpperCase();if(!/^[A-Z0-9][A-Z0-9_-]{2,49}$/.test(id))throw Error('Invalid project ID.');return id;}
