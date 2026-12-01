@@ -270,3 +270,40 @@ body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work) :is(p,li){line-height:
 body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work) :is(h2,h3){line-height:1.33}
 body.nexus-site-theme :is(.panel,.pane) label{font-size:14px}
 body.nexus-site-theme :is(.panel,.pane) :is(.hint,.muted){font-size:13px}
+
+
+/* Site-wide readable typography — 2026-11-30.
+ * Applies only to text and controls, leaving sequence displays, plots,
+ * diagrams, and calculation behavior unchanged. */
+body.nexus-site-theme {
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body.nexus-site-theme :is(p,li,dd,dt,td,th) {line-height:1.6}
+body.nexus-site-theme :is(label,legend,summary,small,.hint,.muted,.tiny,.eyebrow,.caption,.subtitle,.description,.helper,.help,.note) {
+  font-size: max(0.9375rem, 1em);
+  line-height: 1.55;
+}
+body.nexus-site-theme :is(button,input,select,textarea,.btn,.button,.action,.tab) {
+  font-size: max(1rem, 1em);
+  line-height: 1.4;
+}
+body.nexus-site-theme :is(.links a,.navlinks a,.topnav a,.toplinks a,.top-actions a,.tools-menu a) {
+  font-size: max(0.9375rem, 1em);
+  line-height:1.45;
+}
+body.nexus-site-theme :is(h1,h2,h3,h4) {line-height:1.3;overflow-wrap:break-word}
+body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work,.shell,.step,.refcard) :is(p,li,small,label,.hint,.muted,.tiny) {
+  font-size: max(0.9375rem, 1em);
+  line-height:1.6;
+}
+body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work,.shell,.step,.refcard) :is(h3,h4) {font-size:max(1.125rem,1em)}
+body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work,.shell,.step,.refcard) :is(input,select,textarea,button) {min-height:40px}
+body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work,.shell,.step,.refcard) :is(.muted,.hint,.tiny) {color:#425978}
+body.nexus-site-theme :is(.hero-aside,.hero-right,.qc-result,.segment) :is(.muted,.hint,.tiny) {color:#e4edff}
+@media(max-width:720px) {
+  body.nexus-site-theme {font-size:16px}
+  body.nexus-site-theme :is(label,legend,small,.hint,.muted,.tiny,.caption) {font-size:15px}
+  body.nexus-site-theme :is(button,input,select,textarea) {font-size:16px}
+}
