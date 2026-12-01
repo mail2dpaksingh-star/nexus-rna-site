@@ -263,3 +263,10 @@ body.nexus-site-theme :is(.topbar,.top,.header,.portfolio-header) :is(.tiny,.log
     color:#081b4e;
   }
 }
+
+/* Expert review: readable text in themed tools and service sections. */
+body.nexus-site-theme{font-size:16px;line-height:1.65}
+body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work) :is(p,li){line-height:1.65}
+body.nexus-site-theme :is(.panel,.pane,.card,.tool,.work) :is(h2,h3){line-height:1.33}
+body.nexus-site-theme :is(.panel,.pane) label{font-size:14px}
+body.nexus-site-theme :is(.panel,.pane) :is(.hint,.muted){font-size:13px}
