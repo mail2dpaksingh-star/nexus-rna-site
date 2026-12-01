@@ -32,15 +32,31 @@ jobs:
         run: python3 scripts/apply_site_theme.py
       - name: Verify stylesheet path and body opt-in for every page
         run: python3 scripts/apply_site_theme.py --check
-      - name: Commit only modified HTML files
+      - name: Commit only modified HTML files (retry concurrent pushes safely)
         shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -u -- '*.html'
-          if git diff --cached --quiet; then
-            echo "All public pages already use the shared homepage palette."
-          else
+          # Each attempt starts at the newest remote main. Re-run the deterministic
+          # theme script instead of force pushing or rebasing stale generated HTML.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/apply_site_theme.py
+            python3 scripts/apply_site_theme.py --check
+            git add -u -- '*.html'
+            if git diff --cached --quiet; then
+              echo "All public pages already use the shared homepage palette."
+              exit 0
+            fi
             git commit -m "Harmonize all website subpages with RNA BioSolutions homepage colors"
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              echo "Theme changes committed successfully."
+              exit 0
+            fi
+            echo "A concurrent website update arrived (attempt ${attempt}/5); retrying from latest main."
+            sleep 2
+          done
+          echo "Could not publish theme changes after safe retries; no remote content was overwritten." >&2
+          exit 1
