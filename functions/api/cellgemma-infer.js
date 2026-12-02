@@ -3,13 +3,13 @@
 const json=(message,status=200,data={})=>new Response(JSON.stringify({ok:status===200,message,...data}),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 const validUrl=u=>{try{let x=new URL(u);return x.protocol==="https:"&&!x.username&&!x.password&&!/localhost|127\.0\.0\.1/.test(x.hostname)}catch{return false}};
 export async function onRequestGet({env}) {
- return json(env.CELLGEMMA_GPU_URL&&env.CELLGEMMA_GPU_SECRET&&env.SUPABASE_URL&&env.SUPABASE_PUBLISHABLE_KEY?
-   "GPU gateway configured; authentication and model validation required.":"GPU inference not yet configured.",200,{available:!!(env.CELLGEMMA_GPU_URL&&env.CELLGEMMA_GPU_SECRET&&env.SUPABASE_URL&&env.SUPABASE_PUBLISHABLE_KEY)});
+ return json(env.CELLGEMMA_INFERENCE_ENABLED==="true"&&env.CELLGEMMA_ALLOWED_USER_IDS&&env.CELLGEMMA_GPU_URL&&env.CELLGEMMA_GPU_SECRET&&env.SUPABASE_URL&&env.SUPABASE_PUBLISHABLE_KEY?
+   "GPU gateway configured; authentication and model validation required.":"GPU inference not yet configured.",200,{available:!!(env.CELLGEMMA_INFERENCE_ENABLED==="true"&&env.CELLGEMMA_ALLOWED_USER_IDS&&env.CELLGEMMA_GPU_URL&&env.CELLGEMMA_GPU_SECRET&&env.SUPABASE_URL&&env.SUPABASE_PUBLISHABLE_KEY)});
 }
 export async function onRequestPost({request,env}) {
  const u=new URL(request.url);
  if(request.headers.get("origin")!==u.origin)return json("Cross-origin requests are blocked.",403);
- if(!env.CELLGEMMA_GPU_URL||!env.CELLGEMMA_GPU_SECRET||!env.SUPABASE_URL||!env.SUPABASE_PUBLISHABLE_KEY)
+ if(env.CELLGEMMA_INFERENCE_ENABLED!=="true"||!env.CELLGEMMA_ALLOWED_USER_IDS||!env.CELLGEMMA_GPU_URL||!env.CELLGEMMA_GPU_SECRET||!env.SUPABASE_URL||!env.SUPABASE_PUBLISHABLE_KEY)
    return json("Model inference is not deployed yet; use evidence import.",503);
  if(!validUrl(env.CELLGEMMA_GPU_URL)||!validUrl(env.SUPABASE_URL))
    return json("Inference service configuration is invalid.",503);
@@ -36,6 +36,8 @@ export async function onRequestPost({request,env}) {
   verified=await result.json();
  }catch{return json("Authentication service unavailable.",503)}
  if(!verified?.id)return json("A verified account is required.",401);
+ const permitted=new Set(env.CELLGEMMA_ALLOWED_USER_IDS.split(",").map(v=>v.trim()).filter(Boolean));
+ if(!permitted.has(verified.id))return json("GPU inference is in limited research testing. Contact the site administrator for access.",403);
  let upstream;
  try{
   const url=new URL("/infer",env.CELLGEMMA_GPU_URL);
