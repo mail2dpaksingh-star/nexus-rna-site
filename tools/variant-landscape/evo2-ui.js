@@ -49,6 +49,14 @@ run.addEventListener("click",async()=>{
   if(prediction.variants.length!==items.length||prediction.variants.some(x=>!items.includes(x.variant)||!Number.isFinite(x.score)))
    throw Error("Incomplete Evo 2 response. No scores accepted.");
   $("scores").value="variant,score\n"+prediction.variants.map(x=>x.variant+","+x.score).join("\n");
+   window.RNAVariantScoreReceipt={
+    modelFamily:"evo",sequence:seq,
+    variants:prediction.variants.map(x=>({variant:x.variant,score:x.score})),
+    metadata:{model:prediction.model,checkpoint:prediction.checkpoint,
+      scoringMethod:prediction.scoring_method||prediction.scoring_method===undefined?"not reported":prediction.scoring_method,
+      acknowledgedAt:new Date().toISOString(),gateway:"authenticated-supabase"}
+   };
+   
   $("model-revision").value=prediction.checkpoint;
   $("data-provenance").value="Evo 2 DNA likelihood contrast via authenticated RNA BioSolutions GPU worker";
   provenance.textContent="Model-generated DNA likelihood contrasts, checkpoint: "+prediction.checkpoint+
