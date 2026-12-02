@@ -41,6 +41,17 @@ textarea{min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,mon
 </div>
 <div class="controls"><button id="validate" type="button">Validate sequence &amp; variants</button><button id="reset" class="secondary" type="button">Clear inputs</button></div><p id="status" class="status" role="status" aria-live="polite"></p>
 </section>
+<section class="panel" id="esm-inference">
+<h2>Optional ESM-1v protein variant prediction</h2>
+<p>Submit the verified protein sequence and substitutions above to a protected ESM-1v scoring worker. Actual scores require a deployed model and a signed-in, approved testing account. Evo 2 inference is separate and is not available here yet.</p>
+<div class="controls">
+<button id="esm-run" type="button" disabled>Run ESM-1v model</button>
+<a href="../../account/sign-in.html">Sign in / Register</a>
+</div>
+<p id="esm-status" class="status" role="status" aria-live="polite">Checking availability of the ESM model service…</p>
+<div id="esm-provenance" class="note" hidden></div>
+<p class="mini">A model-generated score is a masked-marginal log-probability difference, not a measured fitness or clinical prediction. If available, the result is transferred into the evidence review form below for explicit interpretation.</p>
+</section>
 <section class="panel"><h2>2. Review genuine ESM / Evo 2 scores</h2>
 <p>Paste the output of an actual model execution or benchmark, using <code>variant,score</code> CSV format. Scores are model-specific and should not be compared numerically across ESM and Evo 2 without calibration.</p>
 <label for="scores">Model-generated score CSV</label><textarea id="scores" spellcheck="false" placeholder="variant,score&#10;A12G,-1.23&#10;A12V,-0.65"></textarea>
@@ -57,5 +68,10 @@ textarea{min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,mon
 <p><a href="https://github.com/facebookresearch/esm" target="_blank" rel="noopener noreferrer">Official ESM repository</a> · <a href="https://github.com/arcinstitute/evo2" target="_blank" rel="noopener noreferrer">Official Evo 2 repository</a> · <a href="https://arcinstitute.org/tools/evo/evo-designer" target="_blank" rel="noopener noreferrer">Arc Institute Evo Designer</a></p>
 </section>
 </main><footer>© 2026 RNA BioSolutions · Research-use variant evidence review only · <a href="../../privacy.html">Privacy</a></footer>
-<script src="../project-link.js"></script><script src="variant-ui.js"></script>
+<script src="../project-link.js"></script>
+<script src="../../account/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2" defer></script>
+<script src="../../account/auth-client.js" defer></script>
+<script src="variant-ui.js" defer></script>
+<script src="esm-ui.js" defer></script>
 </body></html>
