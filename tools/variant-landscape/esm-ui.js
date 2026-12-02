@@ -62,6 +62,14 @@
    if(output.variants.length!==mut.length||output.variants.some(x=>!mut.includes(x.variant)||!Number.isFinite(x.score)))
      throw Error("Model response is incomplete. No scores were imported.");
    $("scores").value="variant,score\n"+output.variants.map(x=>x.variant+","+x.score).join("\n");
+   window.RNAVariantScoreReceipt={
+    modelFamily:"esm",sequence:seq,
+    variants:output.variants.map(x=>({variant:x.variant,score:x.score})),
+    metadata:{model:output.model,checkpoint:output.checkpoint,
+      scoringMethod:output.scoring_method||output.scoring_method===undefined?"not reported":output.scoring_method,
+      acknowledgedAt:new Date().toISOString(),gateway:"authenticated-supabase"}
+   };
+   
    $("model-revision").value=output.checkpoint;
    $("data-provenance").value="Actual ESM-1v masked-marginal model inference via authenticated RNA BioSolutions worker";
    provenance.textContent="Model-generated prediction confirmed. Checkpoint: "+output.checkpoint+
