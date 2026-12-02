@@ -26,8 +26,10 @@ No custom patient/proprietary inputs; no arbitrary decoder routing. Outputs are 
    - `CELLGEMMA_GPU_SECRET`: encrypted bearer secret
    - `SUPABASE_URL`: `https://veirjzgdllnipvwbffmf.supabase.co`
    - `SUPABASE_PUBLISHABLE_KEY`: the project's public Supabase publishable key (NOT a service-role key)
-7. Deploy Cloudflare Pages Functions and confirm `GET /api/cellgemma-infer` reports `available: true`. This only confirms configuration, not model readiness.
-8. Test a real signed-in drug example and a gene-knockdown example; verify model provenance, decoder match, nonnegative reconstructed expression, and error handling. Independently benchmark against held-out measured data before announcing a research-grade production release.
+   - `CELLGEMMA_INFERENCE_ENABLED`: explicitly set `true` only after testing and enabling billing/rate limits
+   - `CELLGEMMA_ALLOWED_USER_IDS`: comma-separated Supabase Auth user UUIDs authorized for limited GPU research testing
+7. Deploy Cloudflare Pages Functions and confirm `GET /api/cellgemma-infer` reports `available: true`. This only confirms operator activation and configuration, not model readiness.
+8. Test a real signed-in allowlisted user with a drug example and a gene-knockdown example; verify model provenance, decoder match, nonnegative reconstructed expression, and error handling. Independently benchmark against held-out measured data before announcing a research-grade production release.
 9. Enable Cloudflare WAF/rate limiting, monitoring, budget alerts, and cancellation/timeouts for computational workloads. No database is configured to persist inference inputs or predictions.
 
 ## Scientific implementation details
