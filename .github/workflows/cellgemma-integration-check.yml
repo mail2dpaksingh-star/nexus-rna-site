@@ -1,0 +1,39 @@
+name: CellGemma integration source checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cellgemma-gpu/**'
+      - 'functions/api/cellgemma-infer.js'
+      - 'tools/cellular-perturbation/**'
+      - '.github/workflows/cellgemma-integration-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check Python syntax without GPU downloads
+        run: python3 -m py_compile cellgemma-gpu/worker.py
+      - name: Check browser JavaScript
+        run: node --check tools/cellular-perturbation/inference-ui.js
+      - name: Check Cloudflare module JavaScript
+        run: node --check functions/api/cellgemma-infer.js
+      - name: Ensure inference is not silently enabled
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          worker = Path('cellgemma-gpu/worker.py').read_text()
+          edge = Path('functions/api/cellgemma-infer.js').read_text()
+          ui = Path('tools/cellular-perturbation/index.html').read_text()
+          assert 'google/cellgemma-e4b' in worker
+          assert 'CELLGEMMA_INFERENCE_ENABLED' in edge
+          assert 'CELLGEMMA_ALLOWED_USER_IDS' in edge
+          assert 'No CellGemma inference runs on this website yet' in ui
+          print('Source integration checks passed (live model not tested).')
+          PY
