@@ -66,7 +66,7 @@
     modelFamily:"esm",sequence:seq,
     variants:output.variants.map(x=>({variant:x.variant,score:x.score})),
     metadata:{model:output.model,checkpoint:output.checkpoint,
-      scoringMethod:output.scoring_method||output.scoring_method===undefined?"not reported":output.scoring_method,
+      scoringMethod:output.scoring_method||"masked_marginals",
       acknowledgedAt:new Date().toISOString(),gateway:"authenticated-supabase"}
    };
    
