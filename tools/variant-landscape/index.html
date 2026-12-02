@@ -52,6 +52,13 @@ textarea{min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,mon
 <div id="esm-provenance" class="note" hidden></div>
 <p class="mini">A model-generated score is a masked-marginal log-probability difference, not a measured fitness or clinical prediction. If available, the result is transferred into the evidence review form below for explicit interpretation.</p>
 </section>
+<section class="panel" id="evo2-inference" hidden>
+<h2>Optional Evo 2 DNA variant scoring</h2>
+<p>Compare single-nucleotide alternative sequences against a reference DNA context using the Evo 2 7B model's documented sequence likelihood. The score is not a measured regulatory activity, mutation fitness, or clinical effect. Requires an authorized account and separately deployed GPU service.</p>
+<div class="controls"><button id="evo2-run" type="button" disabled>Run Evo 2 model</button><a href="../../account/sign-in.html">Sign in / Register</a></div>
+<p id="evo2-status" class="status" role="status" aria-live="polite">Checking Evo 2 availability…</p>
+<div id="evo2-provenance" class="note" hidden></div>
+</section>
 <section class="panel"><h2>2. Review genuine ESM / Evo 2 scores</h2>
 <p>Paste the output of an actual model execution or benchmark, using <code>variant,score</code> CSV format. Scores are model-specific and should not be compared numerically across ESM and Evo 2 without calibration.</p>
 <label for="scores">Model-generated score CSV</label><textarea id="scores" spellcheck="false" placeholder="variant,score&#10;A12G,-1.23&#10;A12V,-0.65"></textarea>
@@ -74,4 +81,5 @@ textarea{min-height:130px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,mon
 <script src="../../account/auth-client.js" defer></script>
 <script src="variant-ui.js" defer></script>
 <script src="esm-ui.js" defer></script>
+<script src="evo2-ui.js" defer></script>
 </body></html>
