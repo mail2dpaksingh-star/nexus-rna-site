@@ -51,7 +51,7 @@ footer{background:#0b2350;color:#d5e6ff;text-align:center;padding:23px;font-size
 <label for="observed">Optional measured values (CSV: gene,log2fc)</label>
 <textarea id="observed" spellcheck="false" placeholder="GPNMB,0.4&#10;GENE2,-0.7"></textarea>
 <p class="meta">Only paste de-identified, nonconfidential research data. Parsing happens locally in the browser and is not uploaded to RNA BioSolutions.</p>
-<div class="actions"><button id="analyze" class="button" type="button">Review imported evidence</button><button id="export" class="button secondary" type="button">Export research dossier (JSON)</button><button id="clear" class="button secondary" type="button">Clear form</button></div>
+<div class="actions"><button id="analyze" class="button" type="button">Review imported evidence</button><button id="export" class="button secondary" type="button">Export research dossier (JSON)</button><button id="save-project" class="button secondary" type="button">Save to active Project Hub</button><button id="clear" class="button secondary" type="button">Clear form</button></div>
 <p id="status" role="status" aria-live="polite"></p>
 <div id="results" hidden><h3>Comparison summary</h3><div id="report" class="report"></div><div class="table-wrap"><table><thead><tr><th>Gene</th><th>Predicted direction</th><th>Measured log2FC</th><th>Direction agreement</th></tr></thead><tbody id="results-body"></tbody></table></div></div>
 </section>
@@ -59,10 +59,11 @@ footer{background:#0b2350;color:#d5e6ff;text-align:center;padding:23px;font-size
 <div class="field-grid"><div><label for="hypothesis">Biological hypothesis</label><textarea id="hypothesis" maxlength="1800" placeholder="State the hypothesized cellular mechanism or target response"></textarea></div>
 <div><label for="validation">Independent experimental verification plan</label><textarea id="validation" maxlength="1800" placeholder="Matched controls, biological replicates, RNA-seq/qPCR, functional endpoints, negative controls"></textarea></div></div>
 <div class="supported"><strong>Interpretation limits:</strong> Predictions are hypotheses, not proof of efficacy, safety, on-target editing, immune response, resistance, or patient benefit. Comparing overlapping genes is exploratory; meaningful evaluation also requires matched controls, suitable normalization, held-out datasets and experimental replication.</div>
-<div class="source-links"><a href="https://gemma.ai/models/cellgemma/model-card/" target="_blank" rel="noopener noreferrer">Official model card</a><a href="https://gemma.ai/models/cellgemma/inference/" target="_blank" rel="noopener noreferrer">Official inference protocol</a><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener noreferrer">Model weights and decoders</a><a href="../project-hub/index.html">Research Project Hub</a></div>
+<div class="source-links"><a href="https://huggingface.co/spaces/google/cellgemma" target="_blank" rel="noopener noreferrer">Try official CellGemma inference demo ↗</a><a href="https://gemma.ai/models/cellgemma/model-card/" target="_blank" rel="noopener noreferrer">Official model card</a><a href="https://gemma.ai/models/cellgemma/inference/" target="_blank" rel="noopener noreferrer">Official inference protocol</a><a href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener noreferrer">Model weights and decoders</a><a href="../project-hub/index.html">Research Project Hub</a></div>
 <p class="meta">CellGemma is developed by Google DeepMind and licensed under Apache 2.0. This independent RNA BioSolutions workbench is not affiliated with or endorsed by Google DeepMind.</p>
 </section></main>
 <footer>© 2026 RNA BioSolutions · Research planning and evidence review only · <a href="../../privacy.html">Privacy</a> · <a href="../../index.html">Home</a></footer>
+<script src="../project-link.js"></script>
 <script>
 (()=>{'use strict';
 const by=id=>document.getElementById(id);let reviewed=null;
@@ -112,7 +113,6 @@ function collect(){
  if(!prediction.result.size)throw Error('Paste a real prediction export to review first.');
  if(!val('study')||!val('context')||!val('perturbation'))throw Error('Study ID, cell context and intervention are required.');
  const overlaps=[...prediction.result].filter(([g])=>measured.has(g));
- const directional=overlaps.filter(([,p])=>p.sign!==0&&Math.sign(measured.get([...prediction.result].find(([g,v])=>v===p)?.[0]))!==0);
  const agree=overlaps.filter(([g,p])=>p.sign!==0&&Math.sign(measured.get(g))!==0&&p.sign===Math.sign(measured.get(g))).length;
  const eligible=overlaps.filter(([g,p])=>p.sign!==0&&Math.sign(measured.get(g))!==0).length;
  const pairs=prediction.numericMode?overlaps.map(([g,p])=>[p.lfc,measured.get(g)]):[];
@@ -141,6 +141,15 @@ function render(data){
 }
 by('analyze').addEventListener('click',()=>{try{reviewed=collect();render(reviewed);by('status').textContent='Imported evidence reviewed locally. No model inference was performed.';}catch(e){reviewed=null;by('results').hidden=true;by('status').textContent=e.message;}});
 by('export').addEventListener('click',()=>{try{reviewed=collect();const blob=new Blob([JSON.stringify(reviewed,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cellular-perturbation-review.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);by('status').textContent='Dossier exported locally as JSON. Upload to Project Hub only if supported by its import workflow.';}catch(e){by('status').textContent=e.message;}});
+by('save-project').addEventListener('click',()=>{try{
+ const reviewedRecord=collect();
+ if(!window.NexusBridge||typeof NexusBridge.saveModule!=='function')throw Error('Project Hub is unavailable in this browser.');
+ const current=NexusBridge.activeId();
+ NexusBridge.saveModule('cellularPerturbation',reviewedRecord,current);
+ reviewed=reviewedRecord;
+ by('status').textContent='Saved reviewed evidence to browser-local Project Hub '+current+'. Open Project Hub to export or back up this project. Cloud sync is manual.';
+ }catch(e){by('status').textContent='Could not save: '+e.message;}
+});
 by('clear').addEventListener('click',()=>{[...fields,'prediction','observed'].forEach(id=>{by(id).value='';});by('modality').value='small molecule';by('results').hidden=true;reviewed=null;by('status').textContent='Form cleared.';});
 })();
 </script></body></html>
