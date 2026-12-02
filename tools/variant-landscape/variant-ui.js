@@ -67,7 +67,12 @@ function makeDossier(requireScores){
  for(const k of [...scores.keys(),...measured.keys()])if(!allowed.has(k))throw Error('Score CSV contains variant not listed and validated: '+k);
  const entries=ref.variants.map(x=>({...x,modelScore:scores.has(x.variant)?scores.get(x.variant):null,measuredFitness:measured.has(x.variant)?measured.get(x.variant):null}));
  const pairs=entries.filter(x=>x.modelScore!==null&&x.measuredFitness!==null).map(x=>[x.modelScore,x.measuredFitness]);
- return {schema:'rna-biosolutions-variant-landscape-v1',study:v('study'),modelFamily:ref.model,reference:v('reference'),sequence:ref.sequence,scope:v('scope'),modelRevision:v('model-revision'),dataProvenance:v('data-provenance'),hypothesis:v('hypothesis'),validationPlan:v('validation-plan'),entries,summary:{variants:entries.length,withModelScores:scores.size,withExperimentalFitness:measured.size,paired:pairs.length,pearsonR:pearson(pairs)},generatedAt:new Date().toISOString(),scoringSource:'Externally supplied; no ESM or Evo 2 inference performed by RNA BioSolutions'};
+ const receipt=window.RNAVariantScoreReceipt;
+ const workerVerified=Boolean(receipt&&receipt.modelFamily===ref.model&&receipt.sequence===ref.sequence&&
+   receipt.variants?.length===scores.size&&receipt.variants.every(row=>scores.has(row.variant)&&
+   scores.get(row.variant)===row.score));
+
+ return {schema:'rna-biosolutions-variant-landscape-v1',study:v('study'),modelFamily:ref.model,reference:v('reference'),sequence:ref.sequence,scope:v('scope'),modelRevision:v('model-revision'),dataProvenance:v('data-provenance'),hypothesis:v('hypothesis'),validationPlan:v('validation-plan'),entries,summary:{variants:entries.length,withModelScores:scores.size,withExperimentalFitness:measured.size,paired:pairs.length,pearsonR:pearson(pairs)},generatedAt:new Date().toISOString(),scoringSource:workerVerified?'Confirmed model response from authenticated RNA BioSolutions inference gateway':'Scores supplied in the browser; model execution provenance not verified',inferenceReceipt:workerVerified?receipt.metadata:null};
 }
 function render(d){
  const entries=d.entries.filter(x=>x.modelScore!==null).sort((a,b)=>b.modelScore-a.modelScore);
@@ -94,5 +99,6 @@ $('review').addEventListener('click',()=>act(()=>{reviewed=makeDossier(true);ren
 $('download').addEventListener('click',()=>act(()=>{download(makeDossier(true));$('status').textContent='Research dossier exported locally.';}));
 $('save').addEventListener('click',()=>act(()=>{const data=makeDossier(true);if(!window.NexusBridge?.saveModule)throw Error('Local Project Hub is unavailable.');const id=NexusBridge.activeId();NexusBridge.saveModule('variantLandscape',data,id);$('status').textContent='Saved variant review to active browser-local project '+id+'. Cloud backup remains manual.';}));
 $('reset').addEventListener('click',()=>{['study','reference','sequence','variants','model-revision','data-provenance','scores','measured','hypothesis','validation-plan'].forEach(id=>$(id).value='');$('model').value='esm';$('scope').value='variant effect';$('seq-info').textContent='Sequence validation takes place in your browser.';$('summary').hidden=true;$('table').hidden=true;$('landscape').replaceChildren();$('status').textContent='Inputs cleared.';checked=null;reviewed=null;});
+$('scores').addEventListener('input',()=>{window.RNAVariantScoreReceipt=null;});
 $('model').addEventListener('change',()=>{$('seq-info').textContent='Selected '+(v('model')==='esm'?'protein':'DNA')+' variant model. Validate the reference and variants again.';checked=null;reviewed=null;});
 })();
