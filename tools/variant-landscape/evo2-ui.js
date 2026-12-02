@@ -53,7 +53,7 @@ run.addEventListener("click",async()=>{
     modelFamily:"evo",sequence:seq,
     variants:prediction.variants.map(x=>({variant:x.variant,score:x.score})),
     metadata:{model:prediction.model,checkpoint:prediction.checkpoint,
-      scoringMethod:prediction.scoring_method||prediction.scoring_method===undefined?"not reported":prediction.scoring_method,
+      scoringMethod:prediction.scoring_method||"sum_log_likelihood_delta_forward_reverse_average",
       acknowledgedAt:new Date().toISOString(),gateway:"authenticated-supabase"}
    };
    
