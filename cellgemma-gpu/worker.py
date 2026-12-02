@@ -102,7 +102,7 @@ def knowledge():
 
 def top_sentence(values, genes):
     order = np.argsort(values)[::-1]
-    return " ".join(genes[i] for i in order if values[i] > 0)[:10000]
+    return " ".join([genes[i] for i in order if values[i] > 0][:1000])
 
 
 def predict(body):
