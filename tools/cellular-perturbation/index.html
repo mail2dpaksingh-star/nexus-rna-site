@@ -31,6 +31,20 @@ footer{background:#0b2350;color:#d5e6ff;text-align:center;padding:23px;font-size
 <p>Plan perturbation studies, organize externally generated CellGemma predictions, and compare predicted gene-expression changes with experimental observations.</p>
 <p><strong>Model status:</strong> No CellGemma inference runs on this website yet. This workbench never fabricates model predictions, expression values, therapeutic responses or validation scores.</p></div></section>
 <main class="shell">
+<section class="panel" id="model-inference">
+<h2>Run CellGemma with a matched reference sample</h2>
+<p>This optional inference feature requires a signed-in account and an activated GPU service. It uses the official public Tahoe or K562 reference cells and dataset-specific decoders. It does not accept confidential or patient-derived cell data.</p>
+<div class="field-grid">
+<div><label for="infer-task">Study type</label><select id="infer-task"><option value="drug">Small-molecule treatment (Tahoe)</option><option value="knockdown">Gene knockdown (K562)</option></select></div>
+<div><label for="infer-cell">Public sample cell index</label><input id="infer-cell" type="number" min="0" max="100" step="1" value="0"></div>
+<div id="infer-drug-fields"><label for="infer-drug">Drug name</label><input id="infer-drug" maxlength="100" placeholder="Drug name"><label for="infer-smiles">Drug SMILES</label><input id="infer-smiles" maxlength="500" placeholder="Validated SMILES string"><label for="infer-concentration">Concentration (µM)</label><input id="infer-concentration" type="number" min="0.000001" max="10000" step="any" placeholder="e.g. 0.5"></div>
+<div id="infer-knockdown-fields" hidden><label for="infer-gene">Gene target (HGNC symbol)</label><input id="infer-gene" maxlength="30" placeholder="e.g., MYC"></div>
+</div>
+<p class="meta">The model predicts residual gene rankings relative to a dataset mean-shift baseline. Its reconstructed numeric output is post-treatment minus control expression under the corresponding dataset's preprocessing—not a clinical endpoint or automatically a log2 fold change.</p>
+<div class="actions"><button class="button" type="button" id="infer-run" disabled>Run model inference</button><button class="button secondary" type="button" id="infer-export" disabled>Download model prediction (JSON)</button><a href="../../account/sign-in.html" class="button secondary">Sign in / Register</a></div>
+<p id="infer-status" role="status" aria-live="polite">Checking GPU inference availability…</p>
+<div id="infer-output" class="report" hidden></div>
+</section>
 <section class="panel"><h2>1. Define the biological question</h2>
 <div class="field-grid">
 <div><label for="study">Study identifier</label><input id="study" maxlength="100" placeholder="e.g., TUMOR-DRUG-001" required></div>
@@ -64,6 +78,10 @@ footer{background:#0b2350;color:#d5e6ff;text-align:center;padding:23px;font-size
 </section></main>
 <footer>© 2026 RNA BioSolutions · Research planning and evidence review only · <a href="../../privacy.html">Privacy</a> · <a href="../../index.html">Home</a></footer>
 <script src="../project-link.js"></script>
+<script src="../../account/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2" defer></script>
+<script src="../../account/auth-client.js" defer></script>
+<script src="inference-ui.js" defer></script>
 <script>
 (()=>{'use strict';
 const by=id=>document.getElementById(id);let reviewed=null;
