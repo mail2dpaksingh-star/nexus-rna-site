@@ -1,0 +1,46 @@
+name: Variant Inference Source Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'esm-inference/**'
+      - 'evo2-inference/**'
+      - 'functions/api/esm-variant.js'
+      - 'functions/api/evo2-variant.js'
+      - 'tools/variant-landscape/**'
+      - '.github/workflows/variant-inference-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run ESM and Evo 2 input validation tests (without model downloads)
+        run: |
+          python3 -m py_compile esm-inference/worker.py evo2-inference/worker.py
+          python3 esm-inference/test_validation.py
+          python3 evo2-inference/test_validation.py
+      - name: Check browser model gateway source syntax
+        run: |
+          node --check tools/variant-landscape/esm-ui.js
+          node --check tools/variant-landscape/evo2-ui.js
+          node --check tools/variant-landscape/variant-ui.js
+          node --check functions/api/esm-variant.js
+          node --check functions/api/evo2-variant.js
+      - name: Check strict release gates
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          esm=Path('functions/api/esm-variant.js').read_text()
+          evo=Path('functions/api/evo2-variant.js').read_text()
+          assert 'ESM_INFERENCE_ENABLED==="true"' in esm
+          assert 'ESM_ALLOWED_USER_IDS' in esm
+          assert 'EVO2_INFERENCE_ENABLED==="true"' in evo
+          assert 'EVO2_ALLOWED_USER_IDS' in evo
+          print('Release gates are present; these checks do not validate live model inference.')
+          PY
