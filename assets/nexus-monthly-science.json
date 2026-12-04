@@ -1,12 +1,32 @@
 {
   "schema": "nexus-science-digest-v1",
-  "updated_at": "2026-11-24T19:01:59+00:00",
+  "updated_at": "2026-12-04T07:09:55+00:00",
   "lookback_days": 120,
   "sources": [
     "PubMed (NCBI)",
     "ClinicalTrials.gov"
   ],
   "publications": [
+    {
+      "id": "pmid:43117878",
+      "type": "publication",
+      "topic": "RNA Structure",
+      "title": "Rpcfold: Residual Parallel Convolutional Neural Network to Decipher RNA Folding From RNA Sequence.",
+      "date": "2026-12-01",
+      "source": "PubMed (NCBI)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117878/",
+      "journal": "IEEE transactions on computational biology and bioinformatics"
+    },
+    {
+      "id": "pmid:43062134",
+      "type": "publication",
+      "topic": "RNA Structure",
+      "title": "RNAcomp2D: a web tool to execute multiple methods and visually compare predictions of RNA secondary structure.",
+      "date": "2026-11-30",
+      "source": "PubMed (NCBI)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43062134/",
+      "journal": "Bioinformatics (Oxford, England)"
+    },
     {
       "id": "pmid:43064227",
       "type": "publication",
@@ -18,26 +38,6 @@
       "journal": "Bio Systems"
     },
     {
-      "id": "pmid:43062134",
-      "type": "publication",
-      "topic": "RNA Structure",
-      "title": "RNAcomp2D: a web tool to execute multiple methods and visually compare predictions of RNA secondary structure.",
-      "date": "2026-11-20",
-      "source": "PubMed (NCBI)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43062134/",
-      "journal": "Bioinformatics (Oxford, England)"
-    },
-    {
-      "id": "pmid:42961029",
-      "type": "publication",
-      "topic": "Peptide Discovery",
-      "title": "Mapping the Sequence Preference of the Generalist Class II Lanthipeptide Synthetase ProcM by mRNA Display.",
-      "date": "2026-11-20",
-      "source": "PubMed (NCBI)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42961029/",
-      "journal": "ACS chemical biology"
-    },
-    {
       "id": "pmid:43057227",
       "type": "publication",
       "topic": "RNA Structure",
@@ -46,16 +46,6 @@
       "source": "PubMed (NCBI)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43057227/",
       "journal": "Cell"
-    },
-    {
-      "id": "pmid:42601797",
-      "type": "publication",
-      "topic": "RNA Structure",
-      "title": "Energy-filtered branching alternatives improve RNA secondary structure recall.",
-      "date": "2026-11-17",
-      "source": "PubMed (NCBI)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42601797/",
-      "journal": "Biophysical journal"
     },
     {
       "id": "pmid:43034782",
@@ -88,26 +78,6 @@
       "journal": "Bioactive materials"
     },
     {
-      "id": "pmid:42959476",
-      "type": "publication",
-      "topic": "RNA-LNP Delivery",
-      "title": "LNP-mediated CRISPR gene editing of human vascular endothelial cells in 2D and 3D microfluidic cell culture systems.",
-      "date": "2026-10-01",
-      "source": "PubMed (NCBI)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42959476/",
-      "journal": "Molecular therapy. Nucleic acids"
-    },
-    {
-      "id": "pmid:42831101",
-      "type": "publication",
-      "topic": "RNA-LNP Delivery",
-      "title": "Human T cell engineering via serial delivery of mRNA encapsulated within lipid nanoparticles.",
-      "date": "2026-09-02",
-      "source": "PubMed (NCBI)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42831101/",
-      "journal": "Molecular therapy. Nucleic acids"
-    },
-    {
       "id": "pmid:42667070",
       "type": "publication",
       "topic": "RNA-LNP Delivery",
@@ -120,15 +90,99 @@
   ],
   "trial_records": [
     {
-      "id": "trial:NCT07245901",
+      "id": "trial:NCT07013747",
       "type": "clinical_trial_registry",
       "topic": "RNA Clinical Trials",
-      "title": "Safety and Tolerability of a mRNA Vaccine Encoding Tumor-Specific Circular RNA Antigens in Combination With Anti-PD-1 Monoclonal Antibody in Patients With Advanced Solid Tumors",
-      "date": "2026-11-24",
+      "title": "Study to Evaluate Safety, Efficacy and Immunogenicity of Acne mRNA Vaccine in Participants With Mild Acne",
+      "date": "2026-12-03",
       "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT07245901",
-      "trial_id": "NCT07245901",
+      "url": "https://clinicaltrials.gov/study/NCT07013747",
+      "trial_id": "NCT07013747",
+      "trial_status": "Recruiting",
+      "phase": "Phase1, Phase2"
+    },
+    {
+      "id": "trial:NCT07973667",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "Study of Safety and Immunogenicity of mRNA-1273 Variant Formulation in Infants 12 Weeks to <6 Months Old",
+      "date": "2026-12-03",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT07973667",
+      "trial_id": "NCT07973667",
       "trial_status": "Not Yet Recruiting",
+      "phase": "Phase2"
+    },
+    {
+      "id": "trial:NCT07652242",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "Phase 1 Study of a Self-amplifying RNA Vaccine (ITI-5000) in Stage 2-3 Triple Negative Breast Cancer",
+      "date": "2026-12-02",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT07652242",
+      "trial_id": "NCT07652242",
+      "trial_status": "Recruiting",
+      "phase": "Phase1"
+    },
+    {
+      "id": "trial:NCT04951323",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "Impact of the Immune System on Response to Anti-Coronavirus Disease 19 (COVID-19) Vaccine in Allogeneic Stem Cell Recipients (Covid Vaccin Allo)",
+      "date": "2026-12-02",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT04951323",
+      "trial_id": "NCT04951323",
+      "trial_status": "Terminated",
+      "phase": "Phase3"
+    },
+    {
+      "id": "trial:NCT05516459",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "Prospective Monitoring of BNT162b2 Second Vaccination Booster Effects in Health Care Workers (HCW)",
+      "date": "2026-12-01",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT05516459",
+      "trial_id": "NCT05516459",
+      "trial_status": "Completed",
+      "phase": ""
+    },
+    {
+      "id": "trial:NCT07596628",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "siRNA Microneedle Patches for Ear Keloid Post-Surgical Scars",
+      "date": "2026-12-01",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT07596628",
+      "trial_id": "NCT07596628",
+      "trial_status": "Recruiting",
+      "phase": "Phase2"
+    },
+    {
+      "id": "trial:NCT07703514",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "Safety and Immunogenicity of Chimeric Hemagglutinin mRNA Vaccine Candidates",
+      "date": "2026-11-27",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT07703514",
+      "trial_id": "NCT07703514",
+      "trial_status": "Not Yet Recruiting",
+      "phase": "Phase1"
+    },
+    {
+      "id": "trial:NCT07949071",
+      "type": "clinical_trial_registry",
+      "topic": "RNA Clinical Trials",
+      "title": "RNA Lipid Particles Targeting Pediatric Recurrent Intracranial Malignancies and Other systEmic Solid Tumors - High Grade Glioma",
+      "date": "2026-11-25",
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT07949071",
+      "trial_id": "NCT07949071",
+      "trial_status": "Recruiting",
       "phase": "Phase1, Phase2"
     },
     {
@@ -144,18 +198,6 @@
       "phase": "Phase2"
     },
     {
-      "id": "trial:NCT07951970",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "A Study to Investigate Immunogenicity and Safety of mRNA-1273.262 in Individuals ≥6 Months to <12 Years With Risk Factors for Severe COVID-19",
-      "date": "2026-11-23",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT07951970",
-      "trial_id": "NCT07951970",
-      "trial_status": "Not Yet Recruiting",
-      "phase": "Phase4"
-    },
-    {
       "id": "trial:NCT05264974",
       "type": "clinical_trial_registry",
       "topic": "RNA Clinical Trials",
@@ -166,66 +208,6 @@
       "trial_id": "NCT05264974",
       "trial_status": "Recruiting",
       "phase": "Phase1"
-    },
-    {
-      "id": "trial:NCT06557785",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "A Clinical Trial to Evaluate the Safety and Immunogenicity of CH505M5 N197D mRNA-gp160 Followed by CH505 TF mRNA-gp160 in Adults in Overall Good Health Without HIV",
-      "date": "2026-11-23",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT06557785",
-      "trial_id": "NCT06557785",
-      "trial_status": "Active Not Recruiting",
-      "phase": "Phase1"
-    },
-    {
-      "id": "trial:NCT06694753",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "Safety and Immunogenicity Study of Three mRNAs Encoding HIV Immunogens in Adult Participants Without HIV and in Overall Good Health in South Africa.",
-      "date": "2026-11-23",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT06694753",
-      "trial_id": "NCT06694753",
-      "trial_status": "Active Not Recruiting",
-      "phase": "Phase1"
-    },
-    {
-      "id": "trial:NCT05321407",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "COVID-19 Vaccine Responses in PIDD Subjects",
-      "date": "2026-11-20",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT05321407",
-      "trial_id": "NCT05321407",
-      "trial_status": "Completed",
-      "phase": ""
-    },
-    {
-      "id": "trial:NCT07703514",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "Safety and Immunogenicity of Chimeric Hemagglutinin mRNA Vaccine Candidates",
-      "date": "2026-11-20",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT07703514",
-      "trial_id": "NCT07703514",
-      "trial_status": "Not Yet Recruiting",
-      "phase": "Phase1"
-    },
-    {
-      "id": "trial:NCT07949071",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "RNA Lipid Particles Targeting Pediatric Recurrent Intracranial Malignancies and Other systEmic Solid Tumors - High Grade Glioma",
-      "date": "2026-11-19",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT07949071",
-      "trial_id": "NCT07949071",
-      "trial_status": "Recruiting",
-      "phase": "Phase1, Phase2"
     },
     {
       "id": "trial:NCT07492316",
@@ -250,18 +232,6 @@
       "trial_id": "NCT05660408",
       "trial_status": "Active Not Recruiting",
       "phase": "Phase1, Phase2"
-    },
-    {
-      "id": "trial:NCT07908251",
-      "type": "clinical_trial_registry",
-      "topic": "RNA Clinical Trials",
-      "title": "a Novel siRNA Eyedrops for DED Treatment",
-      "date": "2026-11-02",
-      "source": "ClinicalTrials.gov",
-      "url": "https://clinicaltrials.gov/study/NCT07908251",
-      "trial_id": "NCT07908251",
-      "trial_status": "Not Yet Recruiting",
-      "phase": "Early Phase1"
     }
   ],
   "method": "Search-based index of dated public records; not a systematic review or proof of clinical efficacy."
