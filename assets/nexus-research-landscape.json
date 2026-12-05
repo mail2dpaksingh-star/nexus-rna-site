@@ -1,6 +1,6 @@
 {
   "schema": "nexus-research-landscape-snapshot-v1",
-  "updatedAt": "2026-11-25T17:24:31+00:00",
+  "updatedAt": "2026-12-05T16:33:23+00:00",
   "topics": [
     "CAR NK mRNA",
     "NK cells mRNA lipid nanoparticles",
@@ -26,6 +26,47 @@
       "source": "PubMed",
       "topics": [
         "CAR NK mRNA"
+      ]
+    },
+    {
+      "id": "PMID:43120920",
+      "type": "publication",
+      "title": "Breaking the solid tumor barrier: mechanisms and translational limitations of current CAR-effector cells and cancer vaccine strategies.",
+      "authors": [
+        "Benvan T",
+        "Tiryaki NN",
+        "Küçükerkan E",
+        "Öktem G"
+      ],
+      "organization": "",
+      "date": "2026 Dec 1",
+      "journal": "Immunotherapy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43120920/",
+      "source": "PubMed",
+      "topics": [
+        "CAR NK mRNA",
+        "NK cells mRNA lipid nanoparticles"
+      ]
+    },
+    {
+      "id": "PMID:43113606",
+      "type": "publication",
+      "title": "In Situ Reprogramming of Peritoneal Macrophages Reshapes the Tumor Immune Ecosystem against Disseminated Ovarian Cancer.",
+      "authors": [
+        "Wei L",
+        "Lin S",
+        "Zeng L",
+        "Wu J",
+        "Yin Q"
+      ],
+      "organization": "",
+      "date": "2026 Nov 30",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43113606/",
+      "source": "PubMed",
+      "topics": [
+        "CAR NK mRNA",
+        "NK cells mRNA lipid nanoparticles"
       ]
     },
     {
@@ -131,45 +172,24 @@
       ]
     },
     {
-      "id": "PMID:42870042",
-      "type": "publication",
-      "title": "In vivo engineering of CAR natural killer cells for immunotherapy using ligand-directed lipid nanoparticles.",
-      "authors": [
-        "Chen Y",
-        "Monkovic J",
-        "Mughal H",
-        "Chen B",
-        "Thadhani E"
+      "id": "NCT07349836",
+      "type": "trial",
+      "title": "Application of mRNA Immunotherapy Technology in EB Virus Related Diseases",
+      "organization": "Xinqiao Hospital of Chongqing",
+      "status": "NOT_YET_RECRUITING",
+      "date": "2026-01-20",
+      "conditions": [
+        "EBV-associated Tumors"
       ],
-      "organization": "",
-      "date": "2026 Oct 13",
-      "journal": "Nature biotechnology",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42870042/",
-      "source": "PubMed",
-      "topics": [
-        "CAR NK mRNA",
-        "NK cells mRNA lipid nanoparticles"
-      ]
-    },
-    {
-      "id": "PMID:42508766",
-      "type": "publication",
-      "title": "Engineering the blood: Lipid nanoparticle platforms for ex vivo immune and hematopoietic cell therapies.",
-      "authors": [
-        "Byeon Y",
-        "Peng N",
-        "Oh EB",
-        "Kim E",
-        "Gu D"
+      "interventions": [
+        "WGc-043 injection",
+        "Immune Checkpoint Inhibitors",
+        "Standard therapy"
       ],
-      "organization": "",
-      "date": "2026 Oct 10",
-      "journal": "Journal of controlled release : official journal of the Controlled Release Society",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42508766/",
-      "source": "PubMed",
+      "url": "https://clinicaltrials.gov/study/NCT07349836",
+      "source": "ClinicalTrials.gov",
       "topics": [
-        "CAR NK mRNA",
-        "NK cells mRNA lipid nanoparticles"
+        "CAR NK mRNA"
       ]
     },
     {
@@ -218,21 +238,19 @@
       ]
     },
     {
-      "id": "NCT07349836",
+      "id": "NCT03415100",
       "type": "trial",
-      "title": "Application of mRNA Immunotherapy Technology in EB Virus Related Diseases",
-      "organization": "Xinqiao Hospital of Chongqing",
-      "status": "NOT_YET_RECRUITING",
-      "date": "2026-01-20",
+      "title": "Pilot Study of NKG2D-Ligand Targeted CAR-NK Cells in Patients With Metastatic Solid Tumours",
+      "organization": "The Third Affiliated Hospital of Guangzhou Medical University",
+      "status": "UNKNOWN",
+      "date": "2018-01-30",
       "conditions": [
-        "EBV-associated Tumors"
+        "Solid Tumours"
       ],
       "interventions": [
-        "WGc-043 injection",
-        "Immune Checkpoint Inhibitors",
-        "Standard therapy"
+        "CAR-NK cells targeting NKG2D ligands"
       ],
-      "url": "https://clinicaltrials.gov/study/NCT07349836",
+      "url": "https://clinicaltrials.gov/study/NCT03415100",
       "source": "ClinicalTrials.gov",
       "topics": [
         "CAR NK mRNA"
@@ -258,22 +276,43 @@
       ]
     },
     {
-      "id": "NCT03415100",
-      "type": "trial",
-      "title": "Pilot Study of NKG2D-Ligand Targeted CAR-NK Cells in Patients With Metastatic Solid Tumours",
-      "organization": "The Third Affiliated Hospital of Guangzhou Medical University",
-      "status": "UNKNOWN",
-      "date": "2018-01-30",
-      "conditions": [
-        "Solid Tumours"
+      "id": "PMID:42906692",
+      "type": "publication",
+      "title": "Reprogramming tumor-associated macrophages via ID3 mRNA delivery for enhanced immunotherapy in pancreatic cancer.",
+      "authors": [
+        "Zhou W",
+        "Wang H",
+        "Li Y",
+        "Zhao J",
+        "Huang Q"
       ],
-      "interventions": [
-        "CAR-NK cells targeting NKG2D ligands"
-      ],
-      "url": "https://clinicaltrials.gov/study/NCT03415100",
-      "source": "ClinicalTrials.gov",
+      "organization": "",
+      "date": "2026 Dec 10",
+      "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42906692/",
+      "source": "PubMed",
       "topics": [
-        "CAR NK mRNA"
+        "NK cells mRNA lipid nanoparticles"
+      ]
+    },
+    {
+      "id": "PMID:43115060",
+      "type": "publication",
+      "title": "Lipid nanoparticle-mediated mRNA delivery to immune cells for functional reprogramming in therapeutic applications.",
+      "authors": [
+        "Wang J",
+        "Li H",
+        "Li M",
+        "Liu H",
+        "Li M"
+      ],
+      "organization": "",
+      "date": "2026 Nov 30",
+      "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43115060/",
+      "source": "PubMed",
+      "topics": [
+        "NK cells mRNA lipid nanoparticles"
       ]
     },
     {
@@ -297,26 +336,6 @@
       ]
     },
     {
-      "id": "PMID:42906692",
-      "type": "publication",
-      "title": "Reprogramming tumor-associated macrophages via ID3 mRNA delivery for enhanced immunotherapy in pancreatic cancer.",
-      "authors": [
-        "Zhou W",
-        "Wang H",
-        "Li Y",
-        "Zhao J",
-        "Huang Q"
-      ],
-      "organization": "",
-      "date": "2026 Oct 21",
-      "journal": "Journal of controlled release : official journal of the Controlled Release Society",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42906692/",
-      "source": "PubMed",
-      "topics": [
-        "NK cells mRNA lipid nanoparticles"
-      ]
-    },
-    {
       "id": "PMID:42891071",
       "type": "publication",
       "title": "Lipid-based mRNA chimeric antigen receptor T cells for enhanced in vitro antitumor activity.",
@@ -331,26 +350,6 @@
       "date": "2026 Oct 16",
       "journal": "iScience",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42891071/",
-      "source": "PubMed",
-      "topics": [
-        "NK cells mRNA lipid nanoparticles"
-      ]
-    },
-    {
-      "id": "PMID:42898436",
-      "type": "publication",
-      "title": "Alpha-galactosylceramide as mRNA vaccine adjuvant modulates cellular immunity against tuberculosis and contributes to antigen-specific lung-associated T cells with a TRM-associated phenotype following prime-pull strategy.",
-      "authors": [
-        "Aernout I",
-        "Ehouarne T",
-        "Mwangi K",
-        "Ferrell KC",
-        "De Velder M"
-      ],
-      "organization": "",
-      "date": "2026",
-      "journal": "Frontiers in immunology",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42898436/",
       "source": "PubMed",
       "topics": [
         "NK cells mRNA lipid nanoparticles"
