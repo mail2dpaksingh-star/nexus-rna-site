@@ -73,6 +73,7 @@ def main() -> None:
         raise RuntimeError("Shared theme stylesheet is missing")
     candidates = [p for p in ROOT.rglob("*.html") if
                   p.relative_to(ROOT).as_posix() not in SKIP and
+                  not p.relative_to(ROOT).as_posix().startswith("targeted-lnp-formulation-studio/") and
                   ".git" not in p.parts]
     if len(candidates) < 40:
         raise RuntimeError(f"Unexpectedly few website pages: {len(candidates)}")
@@ -91,7 +92,7 @@ def main() -> None:
 
     print(f"{'Verified' if args.check else 'Harmonized'} {len(candidates)} public subpages; {count} files modified.")
     # Excluded: the original homepage (already the visual reference), an archived
-    # backup snapshot and a diagnostics page. No underlying scientific logic touched.
+    # backup snapshot and a diagnostics page. Standalone LNP software is excluded\n    # to preserve its independent branding and asset paths.
 
 
 if __name__ == "__main__":
