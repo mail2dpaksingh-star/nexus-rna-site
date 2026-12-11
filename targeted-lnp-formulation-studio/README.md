@@ -1,6 +1,6 @@
-# Targeted LNP & Formulation Studio
+# LNP FORMULATION STUDIO
 
-**Standalone software** — extracted from the RNA BioSolutions Targeted LNP & Formulation Studio module with its original `core.js` calculation engine preserved.
+**Standalone software** — extracted from the RNA BioSolutions LNP FORMULATION STUDIO module with its original `core.js` calculation engine preserved.
 
 ## Run / distribute
 This directory is self-contained and contains `index.html`, `core.js`, `ui.js`, `style.css`, `manifest.webmanifest`, `icon.svg`, and `sw.js`. No RNA BioSolutions stylesheet, navigation, Supabase account, or connected Project Hub is needed.
