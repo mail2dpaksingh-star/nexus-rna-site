@@ -1,6 +1,6 @@
 /* Static-only offline cache. Formulation records remain local to the user's browser. */
-const CACHE='targeted-lnp-formulation-studio-v3';
-const ASSETS=['./','./index.html','./core.js?v=3','./ui.js?v=3','./style.css?v=3','./manifest.webmanifest?v=3','./icon.svg'];
+const CACHE='targeted-lnp-formulation-studio-v4';
+const ASSETS=['./','./index.html','./core.js?v=4','./ui.js?v=4','./style.css?v=4','./manifest.webmanifest?v=4','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
