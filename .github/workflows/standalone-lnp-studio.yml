@@ -1,0 +1,63 @@
+name: Standalone LNP Studio Checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'targeted-lnp-formulation-studio/**'
+      - '.github/workflows/standalone-lnp-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check browser code syntax
+        run: |
+          node --check targeted-lnp-formulation-studio/core.js
+          node --check targeted-lnp-formulation-studio/ui.js
+          node --check targeted-lnp-formulation-studio/sw.js
+      - name: Validate independent assets and input wiring
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('targeted-lnp-formulation-studio')
+          html=(root/'index.html').read_text()
+          for filename in ('style.css','core.js','ui.js','manifest.webmanifest','sw.js','icon.svg'):
+              assert (root/filename).is_file(),filename
+          assert '<title>Targeted LNP &amp; Formulation Studio</title>' in html
+          assert 'project-link.js' not in html
+          assert 'nexus-site-theme' not in html
+          assert 'Save locally' in html and 'Print / Save PDF' in html
+          for path in re.findall(r'(?:src|href)="([^"]+)"',html):
+              if path.startswith(('http','#','data:','mailto:')): continue
+              assert (root/path).is_file(),path
+          print('Independent static assets and title verified.')
+          PY
+      - name: Test retained formulation arithmetic
+        run: |
+          node - <<'JS'
+          const assert=require('node:assert/strict');
+          const tool=require('./targeted-lnp-formulation-studio/core.js');
+          const x={
+            ionizable:50,phospholipid:10,cholesterol:38.5,peg:1.5,
+            sort:0,mw_ionizable:700,mw_phospholipid:750,mw_cholesterol:386.65,
+            mw_peg:2000,mw_sort:700,sortClass:'none',
+            totalLipidNmol:1000,groupsPerLipid:1,rnaUg:100,ntMW:330,
+            frr:3,tfr:1000,ligandPercent:.25,
+            target:'Exploratory targeted LNP',receptor:'',ligandClass:'none',
+            payloadClass:'mrna',offTarget:'unknown',internalization:'unknown',
+            ionizableHeadgroup:'unspecified',ionizableDegradability:'unspecified',
+            pegAnchor:'unspecified',sterolClass:'cholesterol',
+            pdi:'',encapsulation:'',diameter:''
+          };
+          const result=tool.calculate(x);
+          assert.ok(Number.isFinite(result.massTotalMg)&&result.massTotalMg>0);
+          assert.ok(Number.isFinite(result.nominalNP));
+          assert.equal(result.aqueousFlow,750);
+          assert.equal(result.organicFlow,250);
+          assert.throws(()=>tool.calculate({...x,ionizable:55}),/100/);
+          console.log('Formulation calculations verified.');
+          JS
