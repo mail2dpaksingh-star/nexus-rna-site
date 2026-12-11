@@ -1,6 +1,6 @@
 {
-  "name": "Targeted LNP & Formulation Studio",
-  "short_name": "LNP Studio",
+  "name": "LNP FORMULATION STUDIO",
+  "short_name": "LNP FORMULATION STUDIO",
   "description": "Standalone lipid nanoparticle formulation calculations and research qualification review.",
   "id": "./",
   "start_url": "./index.html",
