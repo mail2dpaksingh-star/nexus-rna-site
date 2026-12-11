@@ -44,6 +44,8 @@ if(out.offTarget==='high')out.flags.push('Documented normal-tissue/off-target ex
 if(out.offTarget==='unknown')out.flags.push('Normal-tissue expression is unassessed; do not infer tissue selectivity.');
 if(out.internalization==='unknown'&&ligandPercent>0)out.flags.push('Receptor internalization and functional cytosolic delivery evidence are unassessed.');
 if(out.payloadClass==='selfamp')out.flags.push('Self-amplifying RNA may impose additional size, integrity and formulation-quality constraints; validate independently.');
+if(out.payloadClass==='mirna')out.flags.push('miRNA cargo: distinguish mature miRNA mimic from precursor constructs, evaluate strand selection and off-target gene regulation, and confirm activity experimentally.');
+if(out.payloadClass==='sirna')out.flags.push('siRNA cargo: assess duplex integrity, guide-strand loading, sequence-specific knockdown and off-target effects experimentally; formulation arithmetic does not predict silencing efficiency.');
 if(out.payloadClass==='smallrna')out.flags.push('Small regulatory RNAs have different intracellular trafficking and pharmacodynamic endpoints from translated mRNA.');
 if(ratios.peg===0&&ligandPercent===0)out.flags.push('No PEG-lipid entered; colloidal-stability and exposure requirements need experimental assessment.');
 if(fr<1)out.flags.push('Aqueous:organic FRR below 1; evaluate mixing and solvent-exposure assumptions.');
