@@ -8,3 +8,9 @@
 .lnp-design-levers a{color:#1a5bb2;text-decoration:underline}
 .lnp-design-levers a:focus-visible{outline:3px solid #2566db;outline-offset:2px}
 @media(max-width:650px){.lnp-design-levers .field-grid{grid-template-columns:1fr}.lnp-design-levers details{padding:12px}}
+
+/* Editable lipid-component identifiers in the original RNA BioSolutions LNP tool. */
+.lipid-field-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 6px;min-width:0}
+.lipid-field-heading .lipid-name-editor{flex:1 1 160px;min-width:0;width:auto;padding:8px 10px;border:1px dashed #7f9cc9;border-radius:8px;background:#f9fcff;color:#153a73;font-size:15px;font-weight:750}
+.lipid-field-heading .lipid-unit-label{font-size:14px;font-weight:750;white-space:nowrap;color:#284b80;margin:0}
+@media(max-width:650px){.lipid-field-heading .lipid-name-editor{font-size:16px}}
