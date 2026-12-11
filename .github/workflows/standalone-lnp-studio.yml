@@ -27,7 +27,7 @@ jobs:
           html=(root/'index.html').read_text()
           for filename in ('style.css','core.js','ui.js','manifest.webmanifest','sw.js','icon.svg'):
               assert (root/filename).is_file(),filename
-          assert '<title>Targeted LNP &amp; Formulation Studio</title>' in html
+          assert '<title>LNP FORMULATION STUDIO</title>' in html
           assert 'project-link.js' not in html
           assert 'nexus-site-theme' not in html
           assert 'Save locally' in html and 'Print / Save PDF' in html
