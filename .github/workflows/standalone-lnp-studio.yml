@@ -33,7 +33,7 @@ jobs:
           assert 'Save locally' in html and 'Print / Save PDF' in html
           for path in re.findall(r'(?:src|href)="([^"]+)"',html):
               if path.startswith(('http','#','data:','mailto:')): continue
-              assert (root/path).is_file(),path
+              assert (root/path.split("?")[0]).is_file(),path
           print('Independent static assets and title verified.')
           PY
       - name: Test retained formulation arithmetic
