@@ -17,6 +17,8 @@ jobs:
         run: |
           node --check targeted-lnp-formulation-studio/core.js
           node --check targeted-lnp-formulation-studio/ui.js
+          node --check targeted-lnp-formulation-studio/reverse-np.js
+          node --check targeted-lnp-formulation-studio/reverse-np-ui.js
           node --check targeted-lnp-formulation-studio/sw.js
       - name: Validate independent assets and input wiring
         run: |
@@ -25,7 +27,7 @@ jobs:
           import re
           root=Path('targeted-lnp-formulation-studio')
           html=(root/'index.html').read_text()
-          for filename in ('style.css','core.js','ui.js','manifest.webmanifest','sw.js','icon.svg'):
+          for filename in ('style.css','core.js','ui.js','reverse-np.js','reverse-np-ui.js','manifest.webmanifest','sw.js','icon.svg'):
               assert (root/filename).is_file(),filename
           assert '<title>LNP FORMULATION STUDIO</title>' in html
           assert 'project-link.js' not in html
@@ -36,6 +38,8 @@ jobs:
               assert (root/path.split("?")[0]).is_file(),path
           print('Independent static assets and title verified.')
           PY
+      - name: Test reverse nominal N:P feasibility and arithmetic
+        run: node targeted-lnp-formulation-studio/reverse-np.test.js
       - name: Test retained formulation arithmetic
         run: |
           node - <<'JS'
