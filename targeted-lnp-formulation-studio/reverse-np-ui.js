@@ -64,19 +64,19 @@
   }
   const proposal=proposed.result;
   for(const change of proposal.adjustments)$(change.field).value=String(change.after);
+  window.LNPReverseLastApplied={
+   schema:'lnp-reverse-np-provenance-v1',
+   targetNP:proposal.targetNP,mode:proposal.mode,method:proposal.method,
+   baselineNP:proposal.baselineNP,adjustments:proposal.adjustments,
+   matchedInputs:Object.fromEntries(required.map(id=>[id,$(id).value])),
+   recordedAt:new Date().toISOString()
+  };
   $('calculate').click(); // existing engine recalculates results, masses, and warnings
   const actual=Number($('nominal-np').textContent.replaceAll(',',''));
   if(!Number.isFinite(actual)||Math.abs(actual-proposal.targetNP)>0.001){
    message.textContent='Adjusted inputs, but the displayed N:P did not match. Review the formula fields.';
    clear();return;
   }
-  window.LNPReverseLastApplied={
-   schema:'lnp-reverse-np-provenance-v1',
-   targetNP:proposal.targetNP,mode:proposal.mode,method:proposal.method,
-   baselineNP:proposal.baselineNP,
-   adjustments:proposal.adjustments,
-   recordedAt:new Date().toISOString()
-  };
   message.textContent='Applied successfully. Nominal N:P is now '+fmt(actual)+
     '. New formulation values and mass ledger are displayed above. Save or export the calculation to retain them.';
   clear();
