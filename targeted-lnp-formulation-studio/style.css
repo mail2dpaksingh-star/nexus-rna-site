@@ -53,3 +53,18 @@ body{background:#f5fbf9;color:#18354c;font-size:16px}
 .lipid-field-heading .lipid-name-editor:focus-visible{background:#fff;border-style:solid;border-color:#16866c;outline:2px solid #bdebd8;outline-offset:1px}
 .lipid-field-heading .lipid-unit-label{font-size:14px;white-space:nowrap;color:#254a71;font-weight:750;margin:0}
 @media(max-width:470px){.lipid-field-heading .lipid-name-editor{flex-basis:145px;font-size:16px}}
+
+/* Inverse N:P design: responsive, inspectable preview and explicit confirmation. */
+.reverse-np{background:#f1faf6;border:1px solid #c0dfd2;border-radius:14px;padding:19px;margin:24px 0}
+.reverse-np h3{margin:0 0 9px;color:#0c5d49;font-size:21px}
+.reverse-np .muted{color:#345f58;font-size:14px;line-height:1.65}
+.reverse-grid{display:grid;grid-template-columns:minmax(140px,.65fr) minmax(220px,1.35fr);gap:13px;align-items:end}
+.reverse-grid label{font-size:15px;color:#0b543f;margin:5px 0 7px;font-weight:750}
+.reverse-grid input,.reverse-grid select{width:100%;font-size:16px;min-height:46px;border-radius:9px;border:1px solid #93bea9;background:#fff;color:#113c33;padding:10px}
+.reverse-preview{background:#fff;border:1px solid #d4e8dd;padding:15px;margin:16px 0 12px;border-radius:10px;overflow-x:auto}
+.reverse-preview p{margin:4px 0 12px;line-height:1.55}
+.reverse-preview .tbl{width:100%}
+.reverse-np .actions{margin:10px 0}
+.reverse-np [hidden]{display:none!important}
+@media(max-width:620px){.reverse-grid{grid-template-columns:1fr}.reverse-np{padding:15px}.reverse-np h3{font-size:20px}}
+@media print{.reverse-np input,.reverse-np select,.reverse-np button{display:none!important}.reverse-preview{border:0;padding:0}}
