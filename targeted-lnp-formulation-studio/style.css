@@ -68,3 +68,18 @@ body{background:#f5fbf9;color:#18354c;font-size:16px}
 .reverse-np [hidden]{display:none!important}
 @media(max-width:620px){.reverse-grid{grid-template-columns:1fr}.reverse-np{padding:15px}.reverse-np h3{font-size:20px}}
 @media print{.reverse-np input,.reverse-np select,.reverse-np button{display:none!important}.reverse-preview{border:0;padding:0}}
+
+/* Offline Bayesian experimental design panel. */
+#bayesian-optimization{scroll-margin-top:20px}
+#bayesian-optimization label{display:block;font-size:15px;margin:15px 0 7px;font-weight:750}
+#bayesian-optimization textarea{width:100%;box-sizing:border-box;min-height:170px;padding:12px;font:14px/1.6 ui-monospace,Consolas,monospace;border:1px solid #a2c8bb;border-radius:9px;background:#fcfffe;color:#17403a}
+#bayesian-optimization .note{background:#ebf6f1;border:1px solid #cce6d9;border-radius:10px;padding:14px 15px;color:#204e42}
+#bo-status{font-size:14px;color:#215749;line-height:1.65}
+#bo-results[hidden]{display:none}
+.bo-candidate{margin:15px 0;padding:15px;background:#f2faf6;border:1px solid #d0e6d9;border-radius:12px;overflow-x:auto}
+.bo-candidate h3{font-size:19px;color:#115d46;margin:0 0 12px}
+.bo-candidate .tbl{width:100%;font-size:14px}
+.bo-candidate .tbl td{padding:8px;border-bottom:1px solid #d7e7de}
+.bo-candidate .tbl td:first-child{font-weight:700}
+.bo-candidate .button{margin-top:13px}
+@media print{#bayesian-optimization .actions,#bo-observations,.bo-candidate button{display:none!important}}
