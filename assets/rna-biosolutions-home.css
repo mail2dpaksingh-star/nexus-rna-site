@@ -121,3 +121,8 @@ footer{font-size:14px;line-height:1.6}
   #home .rna-hero-ctas{gap:10px;margin-top:16px}
   .rna-service-highlights{padding:24px 16px 32px}
 }
+
+/* Compact workflow section after removing its explanatory paragraph. */
+.rna-guide-heading h2{margin-bottom:16px}
+.rna-guide-grid{margin-top:0}
+@media(max-width:780px){.rna-platform-guide{padding-top:23px;padding-bottom:28px}.rna-guide-heading h2{margin-bottom:14px}}
