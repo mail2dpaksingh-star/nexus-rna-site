@@ -103,4 +103,18 @@ $('mbo-export').addEventListener('click',()=>{
 });
 $('mbo-data').addEventListener('input',()=>{if(result){reset();status.textContent='Data changed; regenerate candidate suggestions.';}});
 controlIds.forEach(id=>$(id).addEventListener('input',()=>{if(result){reset();status.textContent='Optimization targets changed; rerun the analysis.';}}));
+$('mbo-file').addEventListener('change',async()=>{
+ const selected=$('mbo-file').files?.[0];if(!selected)return;
+ const notice=$('mbo-file-status');
+ notice.textContent='Reading '+selected.name+' locally…';
+ try{
+  const csv=await LNPCSVImport.readFile(selected,'multi');
+  const parsed=LNPMultiBayes.parseCSV(csv);
+  $('mbo-data').value=csv;
+  reset();
+  notice.textContent='Loaded '+parsed.length+' measured formulations from '+selected.name+'. Nothing was uploaded. Select “Suggest balanced experiments” to analyze.';
+ }catch(e){
+  notice.textContent='Import rejected: '+(e?.message||String(e))+'. Existing data were preserved.';
+ }finally{$('mbo-file').value='';}
+});
 })();
