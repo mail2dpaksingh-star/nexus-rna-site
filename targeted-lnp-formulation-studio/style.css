@@ -99,3 +99,10 @@ body{background:#f5fbf9;color:#18354c;font-size:16px}
 #mbo-output .bo-candidate{border:1px solid #c7e4d7}
 @media(max-width:650px){.mbo-grid{grid-template-columns:1fr}#mbo-output .tbl{min-width:480px}}
 @media print{#multi-bayesian .actions,#mbo-data,#mbo-output button{display:none!important}}
+
+/* Accessible local CSV import controls for iPhone Files. */
+.csv-file-input{display:block;width:100%;max-width:100%;padding:12px;border:1px dashed #7eb29d;border-radius:10px;background:#f6fcf9;color:#154937;font-size:16px;min-height:48px}
+.csv-file-input::file-selector-button{background:#e0f1e8;color:#125840;border:1px solid #a4cbbb;border-radius:8px;padding:10px 13px;margin-right:12px;font:700 14px system-ui,-apple-system,sans-serif;cursor:pointer}
+.csv-file-input:focus-visible{outline:3px solid #42a881;outline-offset:2px}
+#bo-file-status,#mbo-file-status{font-size:14px;color:#315d51;margin:7px 0 15px;line-height:1.55}
+@media print{.csv-file-input,#bo-file-status,#mbo-file-status{display:none!important}}
