@@ -83,3 +83,19 @@ body{background:#f5fbf9;color:#18354c;font-size:16px}
 .bo-candidate .tbl td:first-child{font-weight:700}
 .bo-candidate .button{margin-top:13px}
 @media print{#bayesian-optimization .actions,#bo-observations,.bo-candidate button{display:none!important}}
+
+/* Multi-objective Bayesian design controls and measurable Pareto trade-offs. */
+#mbo-output[hidden]{display:none!important}
+#mbo-data{width:100%;min-height:170px;background:#fcfffd;border:1px solid #9ec7b4;border-radius:9px;padding:12px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#193f36}
+#mbo-status{font-size:14px;color:#215747;line-height:1.6}
+#mbo-data:focus-visible,.mbo-grid input:focus-visible{outline:2px solid #41a47e;outline-offset:2px}
+.mbo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}
+.mbo-grid label{display:block;font-size:14px;color:#195b48;margin-bottom:6px;font-weight:750}
+.mbo-grid input{width:100%;min-height:44px;border:1px solid #a3cbb9;border-radius:8px;padding:9px;font-size:16px;background:#fff;color:#123d32}
+.mbo-table-wrap{overflow-x:auto;margin:14px 0}
+#mbo-output h3{font-size:20px;color:#155b47;margin:17px 0 8px}
+#mbo-output .tbl{width:100%;font-size:14px}
+#mbo-output .tbl td{padding:8px;border-bottom:1px solid #d1e5db}
+#mbo-output .bo-candidate{border:1px solid #c7e4d7}
+@media(max-width:650px){.mbo-grid{grid-template-columns:1fr}#mbo-output .tbl{min-width:480px}}
+@media print{#multi-bayesian .actions,#mbo-data,#mbo-output button{display:none!important}}
