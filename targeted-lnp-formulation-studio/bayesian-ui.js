@@ -69,4 +69,18 @@ exportButton.addEventListener('click',()=>{
  a.href=url;a.download='lnp-bayesian-next-experiments.json';document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
+$('bo-file').addEventListener('change',async()=>{
+ const selected=$('bo-file').files?.[0];if(!selected)return;
+ const notice=$('bo-file-status');
+ notice.textContent='Reading '+selected.name+' locally…';
+ try{
+  const csv=await LNPCSVImport.readFile(selected,'single');
+  const parsed=LNPBayes.parseCSV(csv);
+  $('bo-observations').value=csv;
+  clear();
+  notice.textContent='Loaded '+parsed.length+' experimental formulations from '+selected.name+'. Nothing was uploaded. Select “Suggest next experiments” to analyze.';
+ }catch(e){
+  notice.textContent='Import rejected: '+(e?.message||String(e))+'. Existing data were preserved.';
+ }finally{$('bo-file').value='';}
+});
 })();
