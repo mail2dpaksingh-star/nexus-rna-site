@@ -1,0 +1,21 @@
+name: RNA BioSolutions Content and Links
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'services.html'
+      - 'services/**'
+      - 'tools/index.html'
+      - 'scripts/check_site_content.py'
+      - '.github/workflows/site-content-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check content, scope notes and internal links
+        run: python3 scripts/check_site_content.py
