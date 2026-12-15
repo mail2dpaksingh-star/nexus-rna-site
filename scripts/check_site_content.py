@@ -5,6 +5,12 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+DYNAMIC_DIALOG_TARGETS = {
+    "index.html": {
+        "monthly-science-updates": "assets/nexus-monthly-science.js",
+        "mrna-display-library": "assets/nexus-peptide-display.js",
+    }
+}
 PAGES = [
     "index.html",
     "tools/index.html",
@@ -63,7 +69,11 @@ def verify():
                 if not path.is_file():
                     failures.append(f"{name}: broken internal link {href}")
             elif x.fragment and x.fragment not in parsed.ids:
-                failures.append(f"{name}: missing on-page anchor {href}")
+                source = DYNAMIC_DIALOG_TARGETS.get(name, {}).get(x.fragment)
+                if not source or not (ROOT / source).is_file():
+                    failures.append(f"{name}: missing on-page anchor {href}")
+                elif ("a[href=\"#" + x.fragment + "\"]") not in (ROOT / source).read_text(encoding="utf-8"):
+                    failures.append(f"{name}: dynamic dialog handler missing for {href}")
         if len(parsed.ids)!=len(set(parsed.ids)):
             failures.append(f"{name}: duplicate HTML IDs")
     if failures:
