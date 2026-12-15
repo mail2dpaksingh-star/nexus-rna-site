@@ -106,3 +106,18 @@ footer{font-size:14px;line-height:1.6}
 .rna-guide-grid a{display:inline-block;margin-top:12px;font-size:15px;font-weight:750;color:#145bb1;text-decoration:underline;text-underline-offset:3px}
 .rna-guide-boundaries{margin-top:19px;padding:16px 18px;border-left:3px solid #2b75b8;background:#edf4fd;border-radius:7px;font-size:14px;line-height:1.7;color:#244565}
 @media(max-width:780px){.rna-guide-grid{grid-template-columns:1fr}.rna-guide-grid article{padding:19px}.rna-hero-ctas a{width:100%}}
+
+/* Compact iPhone homepage hero after removing redundant introductory text. */
+#home.rna-hero{min-height:0}
+#home .rna-hero-inner{padding-top:clamp(25px,3vw,42px);padding-bottom:clamp(22px,3vw,38px)}
+#home .rna-hero-ctas{margin-top:16px}
+.rna-service-highlights{padding-top:clamp(22px,3vw,34px)}
+.rna-service-highlights .rna-services-header{margin-bottom:20px}
+@media(max-width:780px){
+  #home .rna-hero-inner{padding:24px 18px 26px}
+  #home .rna-eyebrow{margin-bottom:11px}
+  #home.rna-hero h1{margin-bottom:12px}
+  #home.rna-hero .rna-subtitle{margin-bottom:0}
+  #home .rna-hero-ctas{gap:10px;margin-top:16px}
+  .rna-service-highlights{padding:24px 16px 32px}
+}
